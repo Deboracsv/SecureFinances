@@ -5,14 +5,14 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class UsuarioDto {
-    @NotBlank
+    @NotBlank(message = "O nome é obrigatório")
     private String nome;
 
-    @NotBlank
-    @Email
+    @NotBlank(message = "O E-mail é obrigatório")
+    @Email(message = "O E-mail está em formato inválido")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "a senha é obrigatória")
     @Size(min = 8, message = "A senha deve ter pelo menos 8 caracteres")
     private String senha;
 
