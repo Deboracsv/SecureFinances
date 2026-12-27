@@ -17,6 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import java.security.SecureRandom;
 import java.util.Base64;
 
 @Configuration
@@ -30,9 +31,14 @@ public class SecurityConfig {
     }
 
     @Bean
+    public SecureRandom secureRandom() {
+        return new SecureRandom();
+    }
+
+    @Bean
     public SecurityFilterChain configurarSeguranca(HttpSecurity seguranca) throws Exception {
         seguranca.csrf(csrf -> csrf.disable()).authorizeHttpRequests(auth -> auth
-                .requestMatchers("/usuarios", "/auth/login").permitAll()
+                .requestMatchers("/usuarios", "/auth/login", "/auth/refresh").permitAll()
                 .anyRequest().authenticated()).oauth2ResourceServer(oauth -> oauth
                 .jwt(jwt -> {})).sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS));

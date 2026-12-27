@@ -25,7 +25,15 @@ public class RefreshToken {
     @Column(nullable = false)
     private boolean revogadoToken;
 
+    public RefreshToken(String tokenHash, Usuario usuario, Instant dataExpiracao) {
+        this.tokenHash = tokenHash;
+        this.usuario = usuario;
+        this.dataExpiracao = dataExpiracao;
+        this.revogadoToken = false;
+    }
 
+    protected RefreshToken() {
+    }
 
     public Long getId() {
         return id;
