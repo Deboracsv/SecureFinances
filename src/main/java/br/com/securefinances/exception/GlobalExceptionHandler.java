@@ -45,4 +45,9 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(erro.getMessage());
     }
+
+    @ExceptionHandler(DatasInvalidasReceitaException.class)
+    public ResponseEntity<String> tratarDatasReceitas(DatasInvalidasReceitaException erro){
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro.getMessage());
+    }
 }

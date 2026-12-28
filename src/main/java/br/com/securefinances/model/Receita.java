@@ -2,13 +2,15 @@ package br.com.securefinances.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-//@Entity
-//@Table (name = "receita")
+@Entity
+@Table (name = "receitas")
 public class Receita {
 
     @ManyToOne
@@ -19,9 +21,10 @@ public class Receita {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column (nullable = false)
-    private TipoReceita tipoValorRecebido;
+    private TipoReceita tipoReceita;
 
     @NotNull
     @DecimalMin(value = "0.01")
@@ -32,13 +35,19 @@ public class Receita {
     @Column (nullable = false)
     private LocalDate dataRecebimento;
 
+    @NotBlank
+    @Size(max = 150)
+    @Column(nullable = false, length = 150)
+    private String descricao;
+
     protected Receita(){}
 
-    public Receita(Usuario usuario, TipoReceita tipoValorRecebido, BigDecimal valor, LocalDate dataRecebimento) {
+    public Receita(Usuario usuario, TipoReceita tipoReceita, BigDecimal valor, LocalDate dataRecebimento, String descricao) {
         this.usuario = usuario;
-        this.tipoValorRecebido = tipoValorRecebido;
+        this.tipoReceita = tipoReceita;
         this.valor = valor;
         this.dataRecebimento = dataRecebimento;
+        this.descricao = descricao;
     }
 
     public Usuario getUsuario() {
@@ -53,16 +62,12 @@ public class Receita {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public TipoReceita getTipoReceita() {
+        return tipoReceita;
     }
 
-    public TipoReceita getTipoValorRecebido() {
-        return tipoValorRecebido;
-    }
-
-    public void setTipoValorRecebido(TipoReceita tipoValorRecebido) {
-        this.tipoValorRecebido = tipoValorRecebido;
+    public void setTipoReceita(TipoReceita tipoReceita) {
+        this.tipoReceita= tipoReceita;
     }
 
     public BigDecimal getValor() {
@@ -79,5 +84,13 @@ public class Receita {
 
     public void setDataRecebimento(LocalDate dataRecebimento) {
         this.dataRecebimento = dataRecebimento;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 }
