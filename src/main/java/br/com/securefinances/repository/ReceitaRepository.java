@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ReceitaRepository extends JpaRepository<Receita, Long> {
-    List<Receita> findAllByUsuarioId(Long usuarioId);
+    List<Receita> findAllByUsuarioId(Long usuarioId); // Buscar receitas de usuario
     Optional<Receita> findByIdAndUsuarioId(Long id, Long usuarioId);
 
 }

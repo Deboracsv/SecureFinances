@@ -46,8 +46,20 @@ public class GlobalExceptionHandler {
                 .body(erro.getMessage());
     }
 
-    @ExceptionHandler(DatasInvalidasReceitaException.class)
-    public ResponseEntity<String> tratarDatasReceitas(DatasInvalidasReceitaException erro){
+    @ExceptionHandler(DatasAndUserInvalidosException.class)
+    public ResponseEntity<String> tratarDatasReceitas(DatasAndUserInvalidosException erro){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro.getMessage());
     }
+
+    @ExceptionHandler(ReceitaNAoEncontradaException.class)
+    public ResponseEntity<String> tratarReceitaNaoEncontradas(ReceitaNAoEncontradaException erro){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro.getMessage());
+    }
+
+    @ExceptionHandler(DespesaNaoEncontradaException.class)
+    public ResponseEntity<String> tratarDespesaNaoEncontradas(DespesaNaoEncontradaException erro){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro.getMessage());
+    }
+
+
 }

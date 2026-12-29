@@ -7,8 +7,8 @@ import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-//@Entity
-//@Table (name = "despesas")
+@Entity
+@Table (name = "despesas")
 public class Despesa {
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
