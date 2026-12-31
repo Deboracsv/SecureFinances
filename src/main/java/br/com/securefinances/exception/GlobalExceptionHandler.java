@@ -1,8 +1,11 @@
 package br.com.securefinances.exception;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
+import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -33,6 +36,22 @@ public class GlobalExceptionHandler {
         resposta.put("erros", erros);
         resposta.put("status", 400);
 
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
+
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public  ResponseEntity<Map<String, Object>> tratarMesAnoInvalidos(ConstraintViolationException erro){
+        Map<String, String> erros = new HashMap<>();
+
+        Map<String, Object> resposta = new HashMap<>();
+
+        for (ConstraintViolation<?> campo : erro.getConstraintViolations()){
+            erros.put(campo.getPropertyPath().toString(), campo.getMessage());
+        }
+
+        resposta.put("erros", erros);
+        resposta.put("status", 400);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resposta);
 
     }
