@@ -1,0 +1,140 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+body {
+    background-color: #000000;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+
+}
+
+.div-main{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+}
+
+.painel-logo > img{
+    width: 40%;
+    height: auto;
+
+}
+
+.painel-logo > h1{
+    font-size: 25px;
+    text-align: center;
+    padding-bottom: 20px;
+
+
+}
+
+.painel-logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+    background-color: #FFA528;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+
+
+}
+
+.painel-login{
+    background-color: #000000;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+
+}
+
+.painel-login > h2{
+    font-size:30px;
+    margin-bottom: 20px;
+    color: #FFA528;
+
+}
+
+.painel-login > form{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+
+}
+
+.painel-login > form > label{
+    margin-bottom: 5px;
+    color: #FFA528;
+
+}
+
+.painel-login > form > input{
+    margin-bottom: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background-color: #FFA528;
+    border: none;
+
+}
+
+.painel-login > form > button{
+    background-color: #FFA528;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    width: 100px;
+    height: 35px;
+    cursor: pointer;
+    align-self: center;
+    margin-top: 20px;
+
+}
+
+.painel-login > form > button:hover{
+    background-color: #ffffff;
+}
+
+.painel-login > form > input::placeholder{
+    padding: 15px;
+    color: #000000;
+
+}
+
+.painel-login > a{
+    color: #FFA528;
+    text-decoration: none;
+    justify-content: center;
+    display: flex;
+    padding-top: 10px;
+    font-size: 13px;
+
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .painel-logo > img{
+    width: 25%;
+    height: auto;
+  }
+
+}
+
+@media (min-width: 1024px) {
+    .painel-logo > img{
+    width: 15%;
+    height: auto;
+  }
+
+}
+
+
